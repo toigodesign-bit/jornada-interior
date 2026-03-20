@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080c14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jornada Interior">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Jornada Interior — 8 Passos para Vencer a Ansiedade</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root{--bg:#080c14;--card:#0f1524;--card2:#141c2e;--a:#5eead4;--a2:#2dd4bf;--gold:#fbbf24;--gold-d:rgba(251,191,36,.25);--t:#e2e8f0;--td:#94a3b8;--tm:#64748b;--lk:#1e293b;--glow:rgba(94,234,212,.12);--stroke:#1e3a5f;--fill:#a5d8f0;--fill-l:#d4eefc}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;height:auto!important;overflow:auto!important}
+body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;overflow-y:auto!important;height:auto!important}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 25% 15%,rgba(94,234,212,.05)0%,transparent 60%),radial-gradient(ellipse at 75% 85%,rgba(251,191,36,.03)0%,transparent 60%);pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:0 16px 40px}
+
+/* INTRO */
+#intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 16px}
+.intro-glow{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);display:flex;align-items:center;justify-content:center;margin-bottom:20px;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.intro-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--a);border:1px solid rgba(94,234,212,.2);padding:4px 14px;border-radius:20px;margin-bottom:20px}
+#intro h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;line-height:1.2;margin-bottom:8px}
+#intro h1 span{color:var(--a)}
+.intro-sub{font-size:14.5px;color:var(--td);line-height:1.6;max-width:340px;margin:0 auto 24px}
+.intro-pills{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;width:100%;max-width:340px}
+.intro-pill{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid rgba(94,234,212,.08);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--td);text-align:left}
+.intro-pill b{color:var(--t)}
+.pill-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.btn-go{width:100%;max-width:300px;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--bg);font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;cursor:pointer;transition:all .3s;margin-bottom:16px}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--glow)}
+.origin{max-width:340px;margin:28px auto 0;padding:20px;border-radius:16px;background:var(--card);border:1px solid rgba(94,234,212,.06);text-align:left}
+.origin-t{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--a);margin-bottom:8px}
+.origin p{font-size:13px;color:var(--tm);line-height:1.7;margin-bottom:8px}
+.origin p:last-child{margin-bottom:0}
+.origin strong{color:var(--td);font-weight:500}
+
+/* GAME */
+#game{display:none;padding-top:20px}
+.gh{text-align:center;padding:10px 0 8px}
+.gh h2{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500}
+.gh p{font-size:11px;color:var(--tm);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+
+/* CHAR CARD */
+.cc{background:var(--card);border-radius:20px;padding:24px 20px;margin:16px 0;border:1px solid rgba(94,234,212,.08);text-align:center;position:relative;overflow:hidden}
+.cc::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,var(--glow),transparent 70%);opacity:.4;pointer-events:none}
+.hero-box{width:140px;height:140px;margin:0 auto 12px;position:relative;display:flex;align-items:center;justify-content:center}
+.cn{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;position:relative}
+.cr{font-size:12px;color:var(--tm);margin-top:2px}
+.xps{margin-top:14px}
+.xpl{display:flex;justify-content:space-between;font-size:11px;color:var(--tm);margin-bottom:4px}
+.xpt{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.xpf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--a),var(--gold));transition:width 1s}
+
+/* REWARD */
+.rpop{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);align-items:center;justify-content:center}
+.rpop.on{display:flex}
+.rcont{text-align:center;padding:40px 30px;animation:ri .5s ease}
+@keyframes ri{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.rcont h2{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);margin:16px 0 6px}
+.rcont p{color:var(--td);font-size:14px}
+.rcont .rsub{color:var(--tm);font-size:12px;font-style:italic}
+.rdis{margin-top:24px;padding:12px 32px;background:var(--card);border:1px solid var(--gold-d);color:var(--gold);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:all .3s}
+.rdis:hover{background:var(--gold-d)}
+
+/* TRAIL */
+.tl-lbl{font-size:12px;color:var(--tm);text-transform:uppercase;letter-spacing:2px;text-align:center;margin:24px 0 16px}
+.trail{position:relative;padding:0 8px 0 24px}
+.tl-line{position:absolute;left:39px;top:0;bottom:0;width:2px;transition:background 1s}
+.stp{display:flex;gap:14px;padding:10px 0;cursor:pointer;position:relative;transition:all .3s}
+.stp:hover:not(.s-lk){transform:translateX(4px)}
+.s-orb{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;z-index:2;border:2px solid transparent;transition:all .3s}
+.s-dn .s-orb{background:var(--a);color:var(--bg);border-color:var(--a);box-shadow:0 0 16px var(--glow)}
+.s-ac .s-orb{border-color:var(--gold);color:var(--gold);box-shadow:0 0 16px var(--gold-d);animation:po 2s ease-in-out infinite}
+@keyframes po{0%,100%{box-shadow:0 0 12px var(--gold-d)}50%{box-shadow:0 0 24px var(--gold-d)}}
+.s-lk .s-orb{background:var(--lk);color:var(--tm)}
+.s-body{flex:1;padding-top:3px}
+.s-nm{font-size:14px;font-weight:500}
+.s-dn .s-nm{color:var(--a)}.s-ac .s-nm{color:var(--gold)}.s-lk .s-nm{color:var(--tm)}
+.s-sb{font-size:11px;color:var(--tm);margin-top:1px}
+.s-ac .s-sb{color:var(--td)}
+.s-dots{display:flex;gap:4px;margin-top:6px}
+.s-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.08)}
+.s-dot.on{background:var(--a)}.s-dot.on-g{background:var(--gold)}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:flex-end;justify-content:center}
+.mo.on{display:flex}
+.md{background:var(--card);width:100%;max-width:460px;max-height:88vh;border-radius:24px 24px 0 0;padding:24px 20px 40px;overflow-y:auto;animation:su .35s ease;border-top:1px solid rgba(94,234,212,.15)}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.md-h{width:36px;height:4px;background:var(--tm);border-radius:2px;margin:0 auto 18px}
+.md-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.md-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.md-tt h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
+.md-tt p{font-size:12px;color:var(--td)}
+.md-teach{background:rgba(94,234,212,.04);border-left:3px solid var(--a);padding:14px 16px;border-radius:0 12px 12px 0;margin-bottom:20px;font-size:13.5px;line-height:1.7;color:var(--td);font-style:italic}
+.md-fx{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.1);margin-bottom:18px;font-size:12px;color:var(--gold)}
+.pr-lbl{font-size:11px;font-weight:600;color:var(--a);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.pr{display:flex;align-items:flex-start;gap:12px;padding:14px;background:rgba(255,255,255,.02);border-radius:14px;margin-bottom:8px;cursor:pointer;border:1px solid transparent;transition:all .3s}
+.pr:hover{background:rgba(255,255,255,.04);border-color:rgba(94,234,212,.08)}
+.pr.ok{border-color:rgba(94,234,212,.15);background:rgba(94,234,212,.04)}
+.pr-ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--tm);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .3s}
+.pr.ok .pr-ck{background:var(--a);border-color:var(--a);color:var(--bg)}
+.pr-tx{font-size:13.5px;line-height:1.6;color:var(--td)}
+.pr.ok .pr-tx{color:var(--t)}
+.md-done{text-align:center;padding:16px 0}
+.md-done-ic{font-size:40px;margin-bottom:8px}
+.md-done h3{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:4px}
+.md-done p{font-size:12px;color:var(--td)}
+.md-btns{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.bm{width:100%;padding:14px;border-radius:12px;border:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--bg)}
+.bm:hover{transform:translateY(-1px);box-shadow:0 8px 20px var(--glow)}
+.bg{width:100%;padding:12px;border-radius:12px;border:1px solid var(--tm);background:transparent;color:var(--td);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .3s}
+.bg:hover{border-color:var(--t);color:var(--t)}
+.cta{background:linear-gradient(135deg,rgba(94,234,212,.06),rgba(251,191,36,.04));border:1px solid rgba(94,234,212,.12);border-radius:20px;padding:28px 20px;text-align:center;margin:28px 0 16px;display:none}
+.cta h3{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:8px}
+.cta p{font-size:13px;color:var(--td);line-height:1.6;margin-bottom:18px}
+.bwa{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:#25D366;color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none}
+.bwa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.ft{text-align:center;padding:16px 0 32px;font-size:10px;color:var(--tm)}
+.ft a{color:var(--a);text-decoration:none}
+/* INSTALL BANNER */
+.install-banner{display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:var(--card);border-top:1px solid rgba(94,234,212,.15);padding:16px 20px;text-align:center;animation:su .35s ease}
+.install-banner.show{display:block}
+.install-banner p{font-size:13px;color:var(--td);margin-bottom:12px}
+.install-banner p strong{color:var(--t)}
+.install-btns{display:flex;gap:8px;justify-content:center}
+.install-btns button{padding:10px 20px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .3s}
+.ib-yes{background:var(--a);color:var(--bg)}
+.ib-no{background:transparent;color:var(--tm);border:1px solid var(--tm)!important}
+/* RESET BUTTON */
+.reset-btn{display:block;margin:8px auto 0;padding:8px 16px;background:none;border:1px solid rgba(255,255,255,.08);border-radius:8px;color:var(--tm);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .3s}
+.reset-btn:hover{border-color:var(--a);color:var(--td)}
+.particle{position:fixed;border-radius:50%;opacity:0;pointer-events:none;z-index:0;animation:fp linear infinite}
+@keyframes fp{0%{opacity:0;transform:translateY(100vh)}10%{opacity:.3}90%{opacity:.3}100%{opacity:0;transform:translateY(-10vh)}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="app">
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-glow" id="intro-hero-wrap"></div>
+  <div class="intro-tag">Programa gratuito</div>
+  <h1>8 Passos para<br>Vencer a <span>Ansiedade</span></h1>
+  <p class="intro-sub">Um caminho prático baseado em técnicas ancestrais de atenção plena, adaptadas para o dia a dia de quem vive com ansiedade.</p>
+  <div class="intro-pills">
+    <div class="intro-pill"><div class="pill-ic" style="background:rgba(94,234,212,.1)">🎯</div><div><b>Objetivo:</b> Reduzir ansiedade com práticas diárias simples</div></div>
+    <div class="intro-pill"><div class="pill-ic" style="background:rgba(251,191,36,.1)">✨</div><div><b>Efeitos:</b> Mais clareza mental, foco, presença e autocontrole</div></div>
+    <div class="intro-pill"><div class="pill-ic" style="background:rgba(56,189,248,.1)">🎮</div><div><b>Formato:</b> 8 fases com práticas, evolução de personagem e recompensas</div></div>
+  </div>
+  <button class="btn-go" onclick="start()">Começar a Jornada →</button>
+  <div class="origin">
+    <div class="origin-t">De onde vem este método?</div>
+    <p>Sou Carlos Toigo, psicanalista há 10 anos e especialista em neuropsicanalise. Há alguns anos, em um período pessoal de ansiedade intensa, encontrei no <strong>Dzogchen</strong> — uma tradição milenar de meditação e presença — ferramentas que mudaram minha relação com a ansiedade.</p>
+    <p>Não se trata de religião. Trata-se de <strong>treinar a mente</strong> para reconhecer padrões automáticos e não ser mais refém deles. Adaptei esses princípios para a realidade de quem não medita e simplesmente quer <strong>parar de sofrer com ansiedade</strong>.</p>
+    <p>Este programa é o resultado dessa ponte entre a psicanálise, a neurociência e a sabedoria contemplativa. É gratuito, prático e feito para o dia a dia — não para o mosteiro.</p>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="game">
+  <div class="gh"><h2>Jornada Interior</h2><p>8 passos contra a ansiedade</p></div>
+  <div class="cc">
+    <div class="hero-box" id="hero-box"></div>
+    <div class="cn" id="cn">Buscador</div>
+    <div class="cr" id="crank">Nível 1 — Início da jornada</div>
+    <div class="xps"><div class="xpl"><span>Evolução</span><span id="xn">0/24</span></div><div class="xpt"><div class="xpf" id="xf" style="width:0%"></div></div></div>
+  </div>
+  <div class="tl-lbl">A Trilha</div>
+  <div class="trail" id="trail"><div class="tl-line" id="tl-line"></div></div>
+  <div class="cta" id="cta">
+    <h3>A jornada não precisa ser solitária</h3>
+    <p>Se este programa te ajudou, imagine o que um processo terapêutico pode fazer. Vamos conversar — 15 minutos, sem custo, sem compromisso.</p>
+    <a href="https://wa.me/5554984233503?text=Olá Carlos, fiz a Jornada Interior no site e gostaria de conversar sobre acompanhamento." class="bwa" target="_blank">💬 Falar com Carlos Toigo</a>
+  </div>
+  <div class="ft">
+    <a href="https://www.toigopsicanalise.com.br" target="_blank">toigopsicanalise.com.br</a><br>
+    Este conteúdo não substitui acompanhamento profissional.
+    <button class="reset-btn" onclick="resetProgress()">Recomeçar jornada</button>
+  </div>
+</div>
+</div>
+
+<!-- Install banner -->
+<div class="install-banner" id="install-banner">
+  <p><strong>Instale a Jornada Interior</strong> no seu celular para acessar a qualquer momento — mesmo sem internet.</p>
+  <div class="install-btns">
+    <button class="ib-yes" onclick="installApp()">Instalar</button>
+    <button class="ib-no" onclick="dismissInstall()">Agora não</button>
+  </div>
+</div>
+
+<!-- REWARD -->
+<div class="rpop" id="rpop"><div class="rcont"><div id="r-hero"></div><h2 id="r-title"></h2><p id="r-name"></p><p class="rsub" id="r-fx"></p><button class="rdis" onclick="closeR()">Continuar →</button></div></div>
+
+<!-- MODAL -->
+<div class="mo" id="mo"><div class="md" id="md"></div></div>
+
+<script>
+// ---- HERO SVG BUILDER (icon-style meditator) ----
+function meditator(sc,fc,extras,sz){
+  sz=sz||120;
+  const w=sz,h=sz;
+  const cx=w/2, by=h*0.62, hy=h*0.28, lr=h*0.09;
+  // base meditator
+  let svg=`<svg viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">`;
+  // extras behind
+  if(extras.aura){
+    svg+=`<ellipse cx="${cx}" cy="${by-5}" rx="${w*0.38}" ry="${h*0.32}" fill="${extras.aura}" opacity="0.4"><animate attributeName="ry" values="${h*0.30};${h*0.34};${h*0.30}" dur="3s" repeatCount="indefinite"/></ellipse>`;
+  }
+  if(extras.star){
+    const pts=[];
+    for(let i=0;i<8;i++){
+      const a=Math.PI*2*i/8-Math.PI/2;
+      const r=i%2===0?w*0.46:w*0.32;
+      pts.push(`${cx+Math.cos(a)*r},${hy+8+Math.sin(a)*r}`);
+    }
+    svg+=`<polygon points="${pts.join(' ')}" fill="none" stroke="${fc}" stroke-width="1" opacity="0.25"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${hy+8}" to="360 ${cx} ${hy+8}" dur="20s" repeatCount="indefinite"/></polygon>`;
+  }
+  if(extras.rays){
+    for(let i=0;i<12;i++){
+      const a=Math.PI*2*i/12-Math.PI/2;
+      const r1=lr+8,r2=lr+16+Math.random()*4;
+      svg+=`<line x1="${cx+Math.cos(a)*r1}" y1="${hy+Math.sin(a)*r1}" x2="${cx+Math.cos(a)*r2}" y2="${hy+Math.sin(a)*r2}" stroke="${fc}" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>`;
+    }
+  }
+  if(extras.arrows){
+    const ax=[-16,-8,8,16];
+    ax.forEach((dx,i)=>{
+      const bx=cx+dx,byy=by+14-i*2;
+      svg+=`<line x1="${bx}" y1="${byy}" x2="${bx}" y2="${byy-14}" stroke="${fc}" stroke-width="1.2" opacity="0.4" stroke-linecap="round"/>`;
+      svg+=`<polyline points="${bx-3},${byy-10} ${bx},${byy-15} ${bx+3},${byy-10}" stroke="${fc}" stroke-width="1.2" fill="none" opacity="0.4" stroke-linecap="round"/>`;
+    });
+  }
+  // HEAD
+  svg+=`<circle cx="${cx}" cy="${hy}" r="${lr}" fill="${fc}" opacity="0.85"/>`;
+  // head dot
+  svg+=`<circle cx="${cx}" cy="${hy-lr+2}" r="2.5" fill="${fc}" opacity="0.5"/>`;
+  if(extras.spiral){
+    svg+=`<path d="M${cx} ${hy} Q${cx+5} ${hy-4} ${cx+2} ${hy-7} Q${cx-4} ${hy-10} ${cx-6} ${hy-4} Q${cx-7} ${hy+2} ${cx-2} ${hy+4} Q${cx+4} ${hy+5} ${cx+7} ${hy}" stroke="${sc}" stroke-width="1.2" fill="none" opacity="0.5"/>`;
+  }
+  if(extras.halo){
+    svg+=`<ellipse cx="${cx}" cy="${hy-lr-4}" rx="14" ry="4" fill="none" stroke="${fc}" stroke-width="1.5" opacity="0.5"/>`;
+    svg+=`<ellipse cx="${cx}" cy="${hy-lr-4}" rx="14" ry="4" fill="${fc}" opacity="0.08"/>`;
+  }
+  // BODY (cross-legged)
+  const bw=w*0.22;
+  svg+=`<path d="M${cx-bw} ${by+2} Q${cx-bw} ${by-14} ${cx} ${by-16} Q${cx+bw} ${by-14} ${cx+bw} ${by+2}" stroke="${sc}" stroke-width="2.5" fill="${fc}" fill-opacity="0.15"/>`;
+  // arms
+  svg+=`<path d="M${cx-bw+2} ${by-6} Q${cx-bw-6} ${by+6} ${cx-4} ${by+8}" stroke="${sc}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  svg+=`<path d="M${cx+bw-2} ${by-6} Q${cx+bw+6} ${by+6} ${cx+4} ${by+8}" stroke="${sc}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  // hands (resting on knees)
+  svg+=`<circle cx="${cx-4}" cy="${by+8}" r="2.5" fill="${sc}" opacity="0.6"/>`;
+  svg+=`<circle cx="${cx+4}" cy="${by+8}" r="2.5" fill="${sc}" opacity="0.6"/>`;
+  // legs (cross-legged base)
+  svg+=`<path d="M${cx-bw} ${by+2} Q${cx-bw-4} ${by+10} ${cx-bw+8} ${by+14} Q${cx} ${by+18} ${cx+bw-8} ${by+14} Q${cx+bw+4} ${by+10} ${cx+bw} ${by+2}" stroke="${sc}" stroke-width="2" fill="${fc}" fill-opacity="0.1"/>`;
+  // LOTUS
+  if(extras.lotus){
+    const ly=by+20;
+    svg+=`<path d="M${cx} ${ly} Q${cx-12} ${ly-8} ${cx-18} ${ly+2}" stroke="${fc}" stroke-width="1.2" fill="${fc}" fill-opacity="0.12"/>`;
+    svg+=`<path d="M${cx} ${ly} Q${cx+12} ${ly-8} ${cx+18} ${ly+2}" stroke="${fc}" stroke-width="1.2" fill="${fc}" fill-opacity="0.12"/>`;
+    svg+=`<path d="M${cx} ${ly} Q${cx-6} ${ly-12} ${cx} ${ly-6} Q${cx+6} ${ly-12} ${cx} ${ly}" stroke="${fc}" stroke-width="1" fill="${fc}" fill-opacity="0.2"/>`;
+  }
+  if(extras.shield){
+    svg+=`<path d="M${cx-28} ${by-20} Q${cx} ${by-30} ${cx+28} ${by-20} L${cx+28} ${by+4} Q${cx} ${by+16} ${cx-28} ${by+4} Z" stroke="${fc}" stroke-width="1" fill="${fc}" fill-opacity="0.06" opacity="0.4"/>`;
+  }
+  svg+=`</svg>`;
+  return svg;
+}
+
+const SC='#1e3a5f'; // stroke color
+const EVOS=[
+  {lv:1,name:"Buscador",label:"Início da jornada",fc:"#7b9bb5",extras:{}},
+  {lv:2,name:"Observador",label:"Aprendendo a ver",fc:"#5eead4",extras:{spiral:true}},
+  {lv:3,name:"Caminhante",label:"Em movimento",fc:"#a78bfa",extras:{spiral:true,rays:true}},
+  {lv:4,name:"Praticante",label:"Construindo hábito",fc:"#fb923c",extras:{rays:true,lotus:true}},
+  {lv:5,name:"Guerreiro",label:"Enfrentando padrões",fc:"#f43f5e",extras:{lotus:true,arrows:true,aura:"rgba(244,63,94,.08)"}},
+  {lv:6,name:"Guardião",label:"Protegendo a prática",fc:"#4ade80",extras:{lotus:true,shield:true,aura:"rgba(74,222,128,.08)"}},
+  {lv:7,name:"Sábio",label:"Integrando",fc:"#38bdf8",extras:{lotus:true,halo:true,aura:"rgba(56,189,248,.1)",rays:true}},
+  {lv:8,name:"Montanha",label:"Presença inabalável",fc:"#c084fc",extras:{lotus:true,halo:true,star:true,aura:"rgba(192,132,252,.1)"}},
+  {lv:9,name:"Céu Aberto",label:"Jornada completa",fc:"#fbbf24",extras:{lotus:true,halo:true,star:true,rays:true,arrows:true,aura:"rgba(251,191,36,.1)"}}
+];
+
+const STEPS=[
+  {id:0,name:"Clareza",icon:"👁️",color:"#5eead4",subtitle:"Ver sem filtro",effect:"Reduz ruminação — você para de girar nos mesmos pensamentos",teaching:"A ansiedade se alimenta de interpretações, não de fatos. Você vê perigo onde talvez não exista. Clareza é a prática de separar o que aconteceu do que você imaginou sobre o que aconteceu. Só isso já reduz a ansiedade pela metade.",practices:["Observe um pensamento ansioso que aparecer hoje. Não brigue com ele — apenas note: 'estou pensando isso de novo'. Perceba que você não É o pensamento.","Escolha uma situação que te preocupa. Escreva o que DE FATO aconteceu. Depois escreva o que você IMAGINOU que vai acontecer. Compare.","Antes de dormir, lembre de um momento do dia em que reagiu emocionalmente. Pergunte: 'reagi ao que aconteceu ou ao que imaginei?'"]},
+  {id:1,name:"Intenção",icon:"🧭",color:"#a78bfa",subtitle:"Pausar antes de reagir",effect:"Reduz impulsividade — você ganha espaço entre sentir e agir",teaching:"A ansiedade adora urgência. Tudo parece precisar de resposta AGORA. Intenção é criar um espaço entre o estímulo e a resposta. Nesse espaço mora a liberdade. Três respirações é tudo que separa a reação automática da escolha consciente.",practices:["Ao acordar, antes de pegar o celular, defina uma qualidade para o dia: paciência, leveza, coragem. Só uma. Lembre-se dela 3 vezes.","Quando receber uma mensagem que te ativar emocionalmente, espere 3 respirações completas antes de responder. Note o que muda.","Antes de dormir: 'hoje agi mais por reação ou por escolha?' Sem julgamento — só observe."]},
+  {id:2,name:"Palavra",icon:"💬",color:"#f472b6",subtitle:"Falar com consciência",effect:"Melhora relacionamentos — menos conflitos desnecessários",teaching:"Quando estamos ansiosos, falamos demais, falamos rápido, falamos para preencher silêncio. E muitas vezes o que dizemos piora a ansiedade — a nossa e a dos outros. Falar com consciência é perceber a intenção por trás de cada frase antes de soltá-la.",practices:["Antes de uma conversa importante, pergunte: 'o que eu REALMENTE quero comunicar aqui?' Diga só isso.","Observe quantas vezes hoje você reclama, fofoca ou fala negativamente sobre alguém ausente. Apenas conte.","Diga a alguém algo verdadeiro e positivo que você sente mas nunca disse. Observe o que acontece em você."]},
+  {id:3,name:"Ação",icon:"⚡",color:"#fb923c",subtitle:"Fazer o que importa",effect:"Reduz procrastinação e culpa — a ansiedade diminui quando você age",teaching:"A ansiedade cresce no espaço entre saber o que fazer e não fazer. Cada ação adiada vira peso invisível. Não precisa ser grande — o primeiro passo mais ridiculamente pequeno já quebra o ciclo. A ansiedade odeia movimento.",practices:["Identifique UMA coisa que anda adiando. Faça apenas o primeiro passo — nem que sejam 5 minutos. Observe como se sente depois.","Perceba um comportamento automático de fuga (celular, comida, compras). Quando aparecer, reconheça: 'estou fugindo de algo'.","Faça algo por alguém sem que ninguém saiba. Observe o efeito — ansiedade e generosidade não coexistem bem."]},
+  {id:4,name:"Coerência",icon:"🌿",color:"#4ade80",subtitle:"Viver alinhado com seus valores",effect:"Reduz angústia existencial — menos sensação de vida no automático",teaching:"Boa parte da ansiedade crônica vem de viver uma vida que não é sua. Horários, empregos, relações que contradizem o que você valoriza. O corpo percebe a incoerência antes da mente. A ansiedade é o alarme.",practices:["Pergunte-se: 'minha rotina me aproxima ou me afasta de quem eu quero ser?' Não responda — deixe a pergunta trabalhar.","Antes de cada gasto hoje, pause: 'isso serve ao que importa para mim ou é fuga?'","Identifique uma atividade na sua semana que te drena sem retorno. O que aconteceria se você parasse?"]},
+  {id:5,name:"Constância",icon:"🔥",color:"#f43f5e",subtitle:"Persistir sem se destruir",effect:"Equilíbrio entre esforço e descanso — menos burnout",teaching:"A ansiedade se disfarça de produtividade. 'Preciso fazer mais, melhor, mais rápido.' Constância é o oposto: fazer pouco, com regularidade, sem se punir. Uma prática de 5 minutos mantida por meses transforma mais do que uma maratona de fim de semana.",practices:["Escolha uma prática mínima (5 min de silêncio, uma caminhada). Faça por 3 dias seguidos. Sem aumentar. Só manter.","Observe onde você se esforça demais. O que acontece se fizer 70% em vez de 110%?","Quando sentir vontade de desistir de algo importante, localize a sensação no corpo. Respire ali por 30 segundos."]},
+  {id:6,name:"Presença",icon:"🔔",color:"#38bdf8",subtitle:"Estar aqui — e só aqui",effect:"Redução direta da ansiedade — a mente para de viajar ao futuro",teaching:"Ansiedade é a mente no futuro. Presença é a mente no agora. O corpo está sempre no presente — use-o como âncora. Não é sobre esvaziar a mente. É sobre perceber para onde ela foi e, gentilmente, voltar. Mil vezes por dia se necessário.",practices:["Escolha uma atividade rotineira (escovar dentes, lavar louça). Faça com atenção total — cada sensação. Quando a mente sair, volte.","Quando perceber que está ruminando, diga mentalmente: 'voltei'. Sem julgamento. Conte quantas vezes por dia.","Sente-se em silêncio por 5 minutos. Não medite — apenas fique. Observe o que a mente faz sem tarefa."]},
+  {id:7,name:"Quietude",icon:"💎",color:"#c084fc",subtitle:"A mente em repouso desperto",effect:"Estado de base: calma que não depende de circunstâncias",teaching:"Quietude não é ausência de pensamento. É o espaço entre os pensamentos — aquele instante em que você percebe que está pensando. Nesse espaço não existe ansiedade. Não existe passado nem futuro. Existe consciência, viva e clara. A jornada inteira leva até aqui.",practices:["Ao acordar, fique 2 minutos com olhos abertos sem se mover. Observe o espaço, o silêncio, a consciência que existe antes de qualquer pensamento.","Em algum momento do dia, pare tudo. Observe: existe algo em você que percebe seus pensamentos. Descanse ali.","À noite, sente-se por 10 minutos. Não tente não pensar. Descanse na percepção de que você está percebendo. Isso é quietude."]}
+];
+
+// STATE with localStorage persistence
+function loadState(){
+  try{
+    const saved=localStorage.getItem('jornada-interior-state');
+    if(saved) return JSON.parse(saved);
+  }catch(e){}
+  return {practices:{},ll:1,started:false};
+}
+function saveState(){
+  try{localStorage.setItem('jornada-interior-state',JSON.stringify(S))}catch(e){}
+}
+let S=loadState();
+function td(){return Object.values(S.practices).reduce((s,a)=>s+a.filter(Boolean).length,0)}
+function sd(id){return S.practices[id]&&S.practices[id].filter(Boolean).length===3}
+function cs(){for(let i=0;i<STEPS.length;i++)if(!sd(i))return i;return STEPS.length}
+function gl(){return Math.min(Math.floor(td()/3)+1,9)}
+
+function upd(){
+  const c=cs(),lv=gl(),evo=EVOS[lv-1],t=td();
+  document.getElementById('hero-box').innerHTML=meditator(SC,evo.fc,evo.extras,130);
+  document.getElementById('cn').textContent=evo.name;
+  document.getElementById('cn').style.color=evo.fc;
+  document.getElementById('crank').textContent=`Nível ${lv} — ${evo.label}`;
+  document.getElementById('xn').textContent=`${t}/24`;
+  document.getElementById('xf').style.width=`${(t/24)*100}%`;
+  if(lv>S.ll&&S.ll>0){showR(evo,lv);S.ll=lv}
+  if(!S.ll)S.ll=lv;
+  rTrail(c);
+  if(t>=6)document.getElementById('cta').style.display='block';
+}
+
+function rTrail(cur){
+  const t=document.getElementById('trail'),ln=document.getElementById('tl-line');
+  t.innerHTML='';t.appendChild(ln);
+  ln.style.background=`linear-gradient(to bottom,var(--a) ${(cur/STEPS.length)*100}%,var(--lk) ${(cur/STEPS.length)*100}%)`;
+  STEPS.forEach((s,i)=>{
+    const dn=sd(i),ac=i===cur,lk=i>cur;
+    const cl=dn?'s-dn':ac?'s-ac':'s-lk';
+    const p=S.practices[i]||[!1,!1,!1];
+    const d=document.createElement('div');
+    d.className=`stp ${cl}`;
+    d.innerHTML=`<div class="s-orb">${dn?'✓':s.icon}</div><div class="s-body"><div class="s-nm">${s.name}</div><div class="s-sb">${s.subtitle}</div><div class="s-dots">${[0,1,2].map(j=>`<div class="s-dot ${p[j]?(ac?'on-g':'on'):''}"></div>`).join('')}</div></div>`;
+    if(!lk)d.onclick=()=>openM(i);
+    t.appendChild(d);
+  });
+}
+
+function openM(sid){
+  const s=STEPS[sid],p=S.practices[sid]||[!1,!1,!1],dn=p.filter(Boolean).length===3,pc=p.filter(Boolean).length;
+  const m=document.getElementById('md');
+  m.innerHTML=`<div class="md-h"></div><div class="md-top"><div class="md-ic" style="background:${s.color}15;border:1px solid ${s.color}33">${s.icon}</div><div class="md-tt"><h2 style="color:${s.color}">${s.name}</h2><p>${s.subtitle}</p></div></div><div class="md-teach">${s.teaching}</div><div class="md-fx">⚡ ${s.effect}</div>${dn?`<div class="md-done"><div class="md-done-ic">🏆</div><h3>Fase completa!</h3><p>Você integrou ${s.name}. Próximo passo desbloqueado.</p></div>`:`<div class="pr-lbl">Práticas (${pc}/3)</div>${s.practices.map((pr,i)=>`<div class="pr ${p[i]?'ok':''}" onclick="tog(${sid},${i})"><div class="pr-ck">${p[i]?'✓':''}</div><div class="pr-tx">${pr}</div></div>`).join('')}`}<div class="md-btns">${!dn?`<button class="bm" onclick="closeM()">Salvar progresso</button>`:''}<button class="bg" onclick="closeM()">Fechar</button></div>`;
+  document.getElementById('mo').classList.add('on');
+}
+
+function tog(sid,pid){if(!S.practices[sid])S.practices[sid]=[!1,!1,!1];S.practices[sid][pid]=!S.practices[sid][pid];saveState();upd();openM(sid)}
+function closeM(){document.getElementById('mo').classList.remove('on');upd()}
+document.getElementById('mo').addEventListener('click',e=>{if(e.target===e.currentTarget)closeM()});
+
+function showR(evo,lv){
+  document.getElementById('r-hero').innerHTML=meditator(SC,evo.fc,evo.extras,90);
+  document.getElementById('r-title').textContent=`Nível ${lv} Desbloqueado!`;
+  document.getElementById('r-name').textContent=evo.name;
+  document.getElementById('r-name').style.color=evo.fc;
+  document.getElementById('r-fx').textContent=evo.label;
+  document.getElementById('rpop').classList.add('on');
+}
+function closeR(){document.getElementById('rpop').classList.remove('on')}
+
+function start(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('game').style.display='block';
+  S.ll=0;S.started=true;saveState();upd();S.ll=gl();saveState();
+}
+
+// Restore state on load
+if(S.started){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('game').style.display='block';
+  upd();
+}
+
+// Intro hero
+document.getElementById('intro-hero-wrap').innerHTML=meditator(SC,'#5eead4',{rays:true,lotus:true,halo:true},100);
+
+// Particles
+(function(){const c=document.getElementById('particles');for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.style.cssText=`left:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;background:${Math.random()>.5?'#5eead4':'#fbbf24'};animation-duration:${10+Math.random()*15}s;animation-delay:${Math.random()*10}s;`;c.appendChild(p)}})();
+
+// ===== RESET =====
+function resetProgress(){
+  if(confirm('Tem certeza? Todo o progresso será perdido.')){
+    S={practices:{},ll:1,started:false};
+    saveState();
+    location.reload();
+  }
+}
+
+// ===== PWA: Service Worker Registration =====
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js')
+      .then(r=>console.log('SW registered'))
+      .catch(e=>console.log('SW failed',e));
+  });
+}
+
+// ===== PWA: Install Prompt =====
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  // Show install banner after 10 seconds if not dismissed before
+  const dismissed=localStorage.getItem('install-dismissed');
+  if(!dismissed){
+    setTimeout(()=>{
+      document.getElementById('install-banner').classList.add('show');
+    },10000);
+  }
+});
+
+function installApp(){
+  const banner=document.getElementById('install-banner');
+  banner.classList.remove('show');
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(r=>{
+      console.log('Install:',r.outcome);
+      deferredPrompt=null;
+    });
+  }
+}
+
+function dismissInstall(){
+  document.getElementById('install-banner').classList.remove('show');
+  localStorage.setItem('install-dismissed','1');
+}
+
+// iOS install hint (iOS doesn't support beforeinstallprompt)
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone}
+if(isIOS()&&!localStorage.getItem('install-dismissed')){
+  setTimeout(()=>{
+    const banner=document.getElementById('install-banner');
+    banner.querySelector('p').innerHTML='<strong>Instale a Jornada Interior:</strong> toque em <span style="font-size:18px">⎙</span> (Compartilhar) e depois <strong>"Adicionar à Tela de Início"</strong>.';
+    banner.querySelector('.ib-yes').style.display='none';
+    banner.classList.add('show');
+  },10000);
+}
+</script>
+</body>
+</html>
