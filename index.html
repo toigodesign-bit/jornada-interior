@@ -123,6 +123,22 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .bwa:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
 .ft{text-align:center;padding:16px 0 32px;font-size:10px;color:var(--tm)}
 .ft a{color:var(--a);text-decoration:none}
+/* INSTALL INSTRUCTIONS */
+.install-guide{max-width:340px;margin:24px auto 0;padding:20px;border-radius:16px;background:var(--card);border:1px solid rgba(94,234,212,.06);text-align:left}
+.install-guide-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--a);margin-bottom:12px;text-align:center}
+.install-guide-sub{font-size:12px;color:var(--tm);text-align:center;margin-bottom:16px}
+.install-tabs{display:flex;gap:0;margin-bottom:16px;border-radius:10px;overflow:hidden;border:1px solid rgba(94,234,212,.1)}
+.install-tab{flex:1;padding:10px;font-size:13px;font-weight:600;text-align:center;cursor:pointer;transition:all .3s;background:transparent;color:var(--tm);border:none;font-family:'DM Sans',sans-serif}
+.install-tab.active{background:rgba(94,234,212,.1);color:var(--a)}
+.install-tab:hover:not(.active){background:rgba(255,255,255,.03)}
+.install-steps{display:none}
+.install-steps.active{display:block}
+.install-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.install-step:last-child{border-bottom:none}
+.install-step-num{width:28px;height:28px;border-radius:50%;background:rgba(94,234,212,.1);color:var(--a);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.install-step-text{font-size:13px;color:var(--td);line-height:1.5}
+.install-step-text strong{color:var(--t)}
+.install-step-text .install-icon{display:inline-block;background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px;font-size:14px;vertical-align:middle;margin:0 2px}
 /* INSTALL BANNER */
 .install-banner{display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:var(--card);border-top:1px solid rgba(94,234,212,.15);padding:16px 20px;text-align:center;animation:su .35s ease}
 .install-banner.show{display:block}
@@ -161,6 +177,60 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
     <p>Não se trata de religião. Trata-se de <strong>treinar a mente</strong> para reconhecer padrões automáticos e não ser mais refém deles. Adaptei esses princípios para a realidade de quem não medita e simplesmente quer <strong>parar de sofrer com ansiedade</strong>.</p>
     <p>Este programa é o resultado dessa ponte entre a psicanálise, a neurociência e a sabedoria contemplativa. É gratuito, prático e feito para o dia a dia — não para o mosteiro.</p>
   </div>
+
+  <!-- Install instructions -->
+  <div class="install-guide" id="install-guide">
+    <div class="install-guide-title">📱 Instale no seu celular</div>
+    <div class="install-guide-sub">Use como um app — sem baixar nada da loja</div>
+    
+    <div class="install-tabs">
+      <button class="install-tab active" onclick="showInstallTab('android',this)">Android</button>
+      <button class="install-tab" onclick="showInstallTab('iphone',this)">iPhone</button>
+    </div>
+
+    <div class="install-steps active" id="install-android">
+      <div class="install-step">
+        <div class="install-step-num">1</div>
+        <div class="install-step-text">Abra este site no <strong>Google Chrome</strong> do seu celular</div>
+      </div>
+      <div class="install-step">
+        <div class="install-step-num">2</div>
+        <div class="install-step-text">Toque no botão <strong>"Instalar"</strong> que aparece na parte inferior da tela, ou toque nos <span class="install-icon">⋮</span> (três pontinhos) no canto superior direito</div>
+      </div>
+      <div class="install-step">
+        <div class="install-step-num">3</div>
+        <div class="install-step-text">Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong></div>
+      </div>
+      <div class="install-step">
+        <div class="install-step-num">✓</div>
+        <div class="install-step-text">Pronto! O ícone <strong>Jornada Interior</strong> aparece na sua tela inicial. Abre como um app, funciona offline.</div>
+      </div>
+    </div>
+
+    <div class="install-steps" id="install-iphone">
+      <div class="install-step">
+        <div class="install-step-num">1</div>
+        <div class="install-step-text">Abra este site no <strong>Safari</strong> do seu iPhone (não funciona no Chrome do iOS)</div>
+      </div>
+      <div class="install-step">
+        <div class="install-step-num">2</div>
+        <div class="install-step-text">Toque no botão <span class="install-icon">⎙</span> <strong>Compartilhar</strong> (ícone de quadrado com seta para cima, na barra inferior)</div>
+      </div>
+      <div class="install-step">
+        <div class="install-step-num">3</div>
+        <div class="install-step-text">Role as opções e toque em <strong>"Adicionar à Tela de Início"</strong></div>
+      </div>
+      <div class="install-step">
+        <div class="install-step-num">4</div>
+        <div class="install-step-text">Toque em <strong>"Adicionar"</strong> no canto superior direito</div>
+      </div>
+      <div class="install-step">
+        <div class="install-step-num">✓</div>
+        <div class="install-step-text">Pronto! O ícone <strong>Jornada Interior</strong> aparece na sua tela inicial, igualzinho a um app.</div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- GAME -->
@@ -384,6 +454,20 @@ document.getElementById('intro-hero-wrap').innerHTML=meditator(SC,'#5eead4',{ray
 
 // Particles
 (function(){const c=document.getElementById('particles');for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.style.cssText=`left:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;background:${Math.random()>.5?'#5eead4':'#fbbf24'};animation-duration:${10+Math.random()*15}s;animation-delay:${Math.random()*10}s;`;c.appendChild(p)}})();
+
+// ===== INSTALL GUIDE TABS =====
+function showInstallTab(platform, btn){
+  document.querySelectorAll('.install-steps').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.install-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('install-'+platform).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Hide install guide if already installed (standalone mode)
+if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){
+  const ig=document.getElementById('install-guide');
+  if(ig) ig.style.display='none';
+}
 
 // ===== RESET =====
 function resetProgress(){
